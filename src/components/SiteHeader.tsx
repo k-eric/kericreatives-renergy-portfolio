@@ -29,15 +29,19 @@ export default function SiteHeader() {
         </Link>
 
         <nav aria-label="Main navigation" className="site-nav">
-          {navigation.map((item) => (
+          {navigation.map((item, index) => (
             <Link key={item.href} href={item.href}>
+              <span className="site-nav__number">
+                0{index + 1}
+              </span>
               {item.label}
             </Link>
           ))}
         </nav>
 
         <Link href="/contact" className="site-header__cta">
-          Start a project <span aria-hidden="true">↗</span>
+          <span>Start a project</span>
+          <span className="site-header__arrow" aria-hidden="true">↗</span>
         </Link>
       </div>
     </header>

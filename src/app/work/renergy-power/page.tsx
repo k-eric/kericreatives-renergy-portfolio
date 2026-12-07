@@ -19,6 +19,7 @@ const films = [
     number: "01",
     title: "Introduction to Renergy Products",
     category: "Product video",
+    description: "An introduction to the range of products presented in the Renergy Power collection.",
     video:
       "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558509/Video_1-_Introduction_to_Renergy_Products.mp4",
     poster:
@@ -28,6 +29,7 @@ const films = [
     number: "02",
     title: "Product Features",
     category: "Product video",
+    description: "A dedicated presentation of the features covered in the product film.",
     video:
       "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558518/Video_2_-_Product_features.mp4",
     poster:
@@ -37,6 +39,7 @@ const films = [
     number: "03",
     title: "Inverters",
     category: "Product video",
+    description: "A focused video presentation about Renergy Power's inverters.",
     video:
       "https://res.cloudinary.com/y3ufbvry/video/upload/v1796568771/Video_3-_Inverters.mp4",
     poster:
@@ -46,6 +49,7 @@ const films = [
     number: "04",
     title: "Overview of Renergy Power",
     category: "Company overview",
+    description: "A company-focused film introducing Renergy Power.",
     video:
       "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558303/Overview_of_Renergy_Power.mp4",
     poster:
@@ -55,6 +59,7 @@ const films = [
     number: "05",
     title: "Customer Service",
     category: "Customer information",
+    description: "A film focused on the customer service information presented by Renergy Power.",
     video:
       "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558421/Customer_service.mp4",
     poster:
@@ -64,6 +69,7 @@ const films = [
     number: "06",
     title: "Warranty Details",
     category: "Product information",
+    description: "A dedicated presentation of the warranty information covered in the film.",
     video:
       "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558509/Warranty_Details.mp4",
     poster:
@@ -73,6 +79,7 @@ const films = [
     number: "07",
     title: "Battery Standards",
     category: "Product information",
+    description: "A video presentation covering the battery standards featured in the production.",
     video:
       "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558644/Battery_standards.mp4",
     poster:
@@ -213,27 +220,41 @@ export default function RenergyProject() {
               </div>
 
               <div className="rp-film__body">
-                <div className="rp-film__heading">
-                  <h3>{film.title}</h3>
-                  <p>Renergy Power / November 2025</p>
+                <div className="rp-film__copy">
+                  <div className="rp-film__heading">
+                    <h3>{film.title}</h3>
+                    <p>Renergy Power / November 2025</p>
+                  </div>
+
+                  <p className="rp-film__description">{film.description}</p>
+
+                  <div className="rp-film__responsibility">
+                    <span>My role</span>
+                    <p>
+                      Scriptwriting, production preparation, on-location
+                      filming and post-production editing.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="rp-video-frame">
-                  <video
-                    controls
-                    playsInline
-                    preload="none"
-                    poster={film.poster}
-                    className="rp-video"
-                  >
-                    <source src={film.video} type="video/mp4" />
-                    Your browser does not support video playback.
-                  </video>
-                </div>
+                <div className="rp-film__media">
+                  <div className="rp-video-frame">
+                    <video
+                      controls
+                      playsInline
+                      preload="none"
+                      poster={film.poster}
+                      className="rp-video"
+                    >
+                      <source src={film.video} type="video/mp4" />
+                      Your browser does not support video playback.
+                    </video>
+                  </div>
 
-                <div className="rp-film__footer">
-                  <span>Renergy Power</span>
-                  <span>Film {String(index + 1).padStart(2, "0")} of 07</span>
+                  <div className="rp-film__footer">
+                    <span>Renergy Power</span>
+                    <span>Film {String(index + 1).padStart(2, "0")} of 07</span>
+                  </div>
                 </div>
               </div>
             </article>
