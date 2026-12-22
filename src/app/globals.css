@@ -3794,6 +3794,13 @@ a.contact-method:hover .contact-method__arrow {
 @media (max-width: 800px) {
   .rp-role-grid > div {
     min-height: 175px;
+    .rp-video-frame--feature {
+    aspect-ratio: 16 / 9;
+  }
+
+  .rp-hero__footer {
+    flex-wrap: wrap;
+    row-gap: 6px;
   }
 }
 
