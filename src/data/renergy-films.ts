@@ -63,3 +63,9 @@ export const renergyFilms = [
     poster: "https://res.cloudinary.com/y3ufbvry/video/upload/so_3,f_jpg/v1796568644/Battery_standards.jpg",
   },
 ];
+export const companyFilm = {
+  video:
+    "https://res.cloudinary.com/y3ufbvry/video/upload/v1796568654/Renergy_Introduction_Video.mp4",
+  poster:
+    "https://res.cloudinary.com/y3ufbvry/video/upload/so_3,f_jpg/v1796568654/Renergy_Introduction_Video.jpg",
+};

@@ -1,91 +1,13 @@
 
 import type { Metadata } from "next";
+import { companyFilm, renergyFilms as films } from "@/data/renergy-films";
+import VideoPlayer from "@/components/VideoPlayer";
 
 export const metadata: Metadata = {
   title: "Renergy Power — Video Production | KeriCreatives",
   description:
     "A November 2025 corporate and product video production project by KeriCreatives for Renergy Power.",
 };
-
-const companyFilm = {
-  video:
-    "https://res.cloudinary.com/y3ufbvry/video/upload/v1796568654/Renergy_Introduction_Video.mp4",
-  poster:
-    "https://res.cloudinary.com/y3ufbvry/video/upload/so_3,f_jpg/v1796568654/Renergy_Introduction_Video.jpg",
-};
-
-const films = [
-  {
-    number: "01",
-    title: "Introduction to Renergy Products",
-    category: "Product video",
-    description: "An introduction to the range of products presented in the Renergy Power collection.",
-    video:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558509/Video_1-_Introduction_to_Renergy_Products.mp4",
-    poster:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/so_3,f_jpg/v1796558509/Video_1-_Introduction_to_Renergy_Products.jpg",
-  },
-  {
-    number: "02",
-    title: "Product Features",
-    category: "Product video",
-    description: "A dedicated presentation of the features covered in the product film.",
-    video:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558518/Video_2_-_Product_features.mp4",
-    poster:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/so_3,f_jpg/v1796558518/Video_2_-_Product_features.jpg",
-  },
-  {
-    number: "03",
-    title: "Inverters",
-    category: "Product video",
-    description: "A focused video presentation about Renergy Power's inverters.",
-    video:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/v1796568771/Video_3-_Inverters.mp4",
-    poster:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/so_3,f_jpg/v1796568771/Video_3-_Inverters.jpg",
-  },
-  {
-    number: "04",
-    title: "Overview of Renergy Power",
-    category: "Company overview",
-    description: "A company-focused film introducing Renergy Power.",
-    video:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558303/Overview_of_Renergy_Power.mp4",
-    poster:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/so_3,f_jpg/v1796558303/Overview_of_Renergy_Power.jpg",
-  },
-  {
-    number: "05",
-    title: "Customer Service",
-    category: "Customer information",
-    description: "A film focused on the customer service information presented by Renergy Power.",
-    video:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558421/Customer_service.mp4",
-    poster:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/so_3,f_jpg/v1796558421/Customer_service.jpg",
-  },
-  {
-    number: "06",
-    title: "Warranty Details",
-    category: "Product information",
-    description: "A dedicated presentation of the warranty information covered in the film.",
-    video:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558509/Warranty_Details.mp4",
-    poster:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/so_3,f_jpg/v1796558509/Warranty_Details.jpg",
-  },
-  {
-    number: "07",
-    title: "Battery Standards",
-    category: "Product information",
-    description: "A video presentation covering the battery standards featured in the production.",
-    video:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/v1796558644/Battery_standards.mp4",
-    poster:
-      "https://res.cloudinary.com/y3ufbvry/video/upload/so_3,f_jpg/v1796558644/Battery_standards.jpg",
-  },
-];
 
 export default function RenergyProject() {
   return (
@@ -117,16 +39,7 @@ export default function RenergyProject() {
           </div>
 
           <div className="rp-video-frame rp-video-frame--feature">
-            <video
-              controls
-              playsInline
-              preload="none"
-              poster={companyFilm.poster}
-              className="rp-video"
-            >
-              <source src={companyFilm.video} type="video/mp4" />
-              Your browser does not support video playback.
-            </video>
+            <VideoPlayer src={companyFilm.video} poster={companyFilm.poster} />
           </div>
 
           <div className="rp-feature__caption">
@@ -226,7 +139,7 @@ export default function RenergyProject() {
                     <p>Renergy Power / November 2025</p>
                   </div>
 
-                  <p className="rp-film__description">{film.description}</p>
+                  <p className="rp-film__description">{film.story}</p>
 
                   <div className="rp-film__responsibility">
                     <span>My role</span>
