@@ -3896,3 +3896,136 @@ a.contact-method:hover .contact-method__arrow {
     font-size: clamp(34px, 7vw, 48px);
   }
 }
+/* Film rail */
+
+.rp-rail__controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 22px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rp-rail__buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.rp-rail__buttons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.rp-rail__buttons button:hover {
+  background: #161616;
+  color: #f7f7f4;
+}
+
+.rp-rail__track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+
+.rp-rail__track::-webkit-scrollbar {
+  display: none;
+}
+
+.rp-rail__card {
+  flex: 0 0 min(440px, 78vw);
+  scroll-snap-align: start;
+  color: inherit;
+  text-decoration: none;
+}
+
+.rp-rail__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #161616;
+}
+
+.rp-rail__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.rp-rail__card:hover img,
+.rp-rail__card:focus-visible img {
+  transform: scale(1.06);
+}
+
+.rp-rail__watch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #f7f7f4;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateY(100%);
+  transition: transform 400ms ease;
+}
+
+.rp-rail__card:hover .rp-rail__watch,
+.rp-rail__card:focus-visible .rp-rail__watch {
+  transform: translateY(0);
+}
+
+.rp-rail__meta {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0 8px;
+  color: #777771;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rp-rail__title {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  transition: transform 400ms ease;
+}
+
+.rp-rail__card:hover .rp-rail__title {
+  transform: translateX(6px);
+}
+
+@media (hover: none) {
+  .rp-rail__watch {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-rail__media img,
+  .rp-rail__watch,
+  .rp-rail__title {
+    transition: none;
+  }
+}

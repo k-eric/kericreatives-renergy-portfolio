@@ -1,7 +1,8 @@
 
 import type { Metadata } from "next";
-import { companyFilm, renergyFilms as films } from "@/data/renergy-films";
+import { companyFilm } from "@/data/renergy-films";
 import VideoPlayer from "@/components/VideoPlayer";
+import FilmRail from "@/components/FilmRail";
 
 export const metadata: Metadata = {
   title: "Renergy Power — Video Production | KeriCreatives",
@@ -122,57 +123,7 @@ export default function RenergyProject() {
           </div>
         </div>
 
-        <div className="rp-film-list">
-          {films.map((film, index) => (
-            <article className="rp-film" key={film.number}>
-              <div className="rp-film__top">
-                <span className="rp-film__number">
-                  {film.number} <span>/ 07</span>
-                </span>
-                <span className="rp-film__category">{film.category}</span>
-              </div>
-
-              <div className="rp-film__body">
-                <div className="rp-film__copy">
-                  <div className="rp-film__heading">
-                    <h3>{film.title}</h3>
-                    <p>Renergy Power / November 2025</p>
-                  </div>
-
-                  <p className="rp-film__description">{film.story}</p>
-
-                  <div className="rp-film__responsibility">
-                    <span>My role</span>
-                    <p>
-                      Scriptwriting, production preparation, on-location
-                      filming and post-production editing.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rp-film__media">
-                  <div className="rp-video-frame">
-                    <video
-                      controls
-                      playsInline
-                      preload="none"
-                      poster={film.poster}
-                      className="rp-video"
-                    >
-                      <source src={film.video} type="video/mp4" />
-                      Your browser does not support video playback.
-                    </video>
-                  </div>
-
-                  <div className="rp-film__footer">
-                    <span>Renergy Power</span>
-                    <span>Film {String(index + 1).padStart(2, "0")} of 07</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <FilmRail />
       </section>
 
       
