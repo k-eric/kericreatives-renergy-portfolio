@@ -3260,21 +3260,30 @@ a.contact-method:hover .contact-method__arrow {
 }
 
 .rp-hero__top {
-  padding-bottom: 75px;
+  padding-bottom: 24px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.16);
 }
 
 .rp-hero__heading {
   position: relative;
-  padding: 85px 0 65px;
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 370px);
+  column-gap: 48px;
+  align-items: end;
+  padding: 44px 0 40px;
+}
+
+.rp-hero__heading .rp-kicker {
+  grid-column: 1 / -1;
+  margin: 0 0 18px;
 }
 
 .rp-hero__heading h1 {
-  margin: 22px 0 0;
-  font-size: clamp(76px, 13.5vw, 190px);
+  margin: 0;
+  font-size: clamp(56px, 8.5vw, 124px);
   font-weight: 500;
-  letter-spacing: -0.095em;
-  line-height: 0.78;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
 }
 
 .rp-hero__heading h1 span {
@@ -3282,8 +3291,8 @@ a.contact-method:hover .contact-method__arrow {
 }
 
 .rp-hero__description {
-  max-width: 390px;
-  margin: 36px 0 0 auto;
+  max-width: 370px;
+  margin: 0 0 8px;
   font-size: 15px;
   line-height: 1.7;
 }
@@ -3570,16 +3579,18 @@ a.contact-method:hover .contact-method__arrow {
     padding-right: 5vw;
   }
 
-  .rp-hero__top {
-    padding-bottom: 45px;
+    .rp-hero__top {
+    padding-bottom: 18px;
   }
 
   .rp-hero__heading {
-    padding: 65px 0 45px;
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+    padding: 32px 0 28px;
   }
 
   .rp-hero__description {
-    margin-left: 0;
+    margin: 0;
     max-width: 340px;
   }
 
@@ -3647,7 +3658,7 @@ a.contact-method:hover .contact-method__arrow {
   }
 
   .rp-hero__heading h1 {
-    font-size: 21vw;
+    font-size: 16vw;
   }
 
   .rp-feature__meta,
